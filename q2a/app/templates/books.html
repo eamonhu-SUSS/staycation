@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+<body>
+
+  {% block mainblock %}
+
+  {% for book in all_books %}
+  <!-- {{ package|pprint }} -->
+  <div class="col-12">
+    <div class="card card-common h-100">
+      <div class="bg-image hover-overlay" data-mdb-ripple-color="light">
+        <div class="row g-0 align-items-center">
+          <!-- Left: Image -->
+          <div class="col-md-4">
+            <img src="{{book.url}}" class="img-fluid rounded mx-auto d-block mt-4" />
+            <a href="#!">
+              <div class="mask" style="background-color: rgba(251, 251, 251, 0.15);"></div>
+            </a>
+          </div>
+          <!-- Right: Text with button at bottom-right -->
+          <div class="col-md-8">
+            <div>
+              <h1 class="card-title">{{book.title}}</h1>
+              <h1 class="card-author">By {{book.authors | join(", ")}}</h1>
+              <br>
+              <h5 class="card-category">Category: {{book.category}}</h5>
+              <h5 class="card-pages">Pages: {{book.pages}}</h5>
+              <br>
+              <p class="card-text">{{book.description[0]}} <br><br> {{book.description[-1]}}</p>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+      <div class="row mt-2">
+        <!-- <div class="col-4"></div> Empty left column -->
+        <div class="col-12 d-flex justify-content-end p-5">
+          <a href="/viewPackageDetail/{{book.title}}" class="btn btn-primary">More details</a>
+          <!-- <a href="/view?hotel_name='{{book.title}}'" class="btn btn-primary">Book</a> -->
+        </div>
+      </div>
+    </div>
+  </div>
+{% endfor %}
+{% endblock %}
