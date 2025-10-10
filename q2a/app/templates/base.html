@@ -80,10 +80,10 @@
           <!-- end of sidebar -->
 
           <!-- top-nav -->
-          <div class="col-xl-10 col-lg-9 col-md-8 ml-auto bg-info fixed-top py-2 top-navbar">
+          <div class="col-xl-10 col-lg-9 col-md-8 ml-auto fixed-top py-2 top-navbar">
             <div class="row align-items-center">
               <div class="col-md-4">
-                <h4 class="text-light text-uppercase mb-0">{{ panel }}</h4>
+                <h4 class="text-uppercase mb-0">{{ panel }}</h4>
               </div>
 
               {% if current_user.is_authenticated %}
@@ -130,7 +130,7 @@
     <div class="container-fluid">
       <div class="row">
         <div class="col-xl-10 col-lg-9 col-md-8 ml-auto">
-          <div class="row pt-md-5 ml-md-3 mt-md-3 mb-5">
+          <div class="row pt-1 ml-md-3 mt-1 mb-5">
             <!-- <div class="col-xl-4 col-sm-4 p-2">
                     <div class="card card-common"> -->
             {% block mainblock %}
