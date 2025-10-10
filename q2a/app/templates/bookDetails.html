@@ -9,14 +9,14 @@
       <div class="bg-image hover-overlay" data-mdb-ripple-color="light">
         <div class="row"> 
           <!-- Left: Image -->
-          <div class="col-xl-3 col-lg-4 col-md-5 d-flex justify-content-center p-5 h-100"> <!-- h-100 needed to keep image from stretching when resizing -->
+          <div class="col-md-4 col-sm-6 d-flex justify-content-center p-5 h-100"> <!-- h-100 needed to keep image from stretching when resizing -->
             <img src="{{book.url}}" class="img-fluid rounded border border-dark" />
             <a href="#!">
               <!-- <div class="mask" style="background-color: rgba(251, 251, 251, 0.15);"></div> -->
             </a>
           </div>
           <!-- Right: Text with button at bottom-right -->
-          <div class="col-xl-9 col-lg-8 col-md-7 mt-5 pr-5">
+          <div class="col-md-8 col-sm-6 mt-5 pr-5">
             <div>
               <h4 class="card-title">{{book.title}}</h4>
               <h4 class="card-author">By {{book.authors | join(", ")}}</h4>
