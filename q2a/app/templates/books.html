@@ -5,9 +5,9 @@
   {% block mainblock %}
 
   <!-- Secondary navbar / filter bar -->
-  <div class="col-12 align-items-start">
+  <div class="col-12">
     <div class ="bg-mint-green"> <!-- Secondary navbar / Background colour wrapper -->
-    <div class="row align-items-start p-1 pt-2">
+    <div class="row p-1 pt-2">
       <!-- Left: Number of titles -->
       <div class="col-6">
         <h5>Number of titles: {{ all_books|length }}</h5>
@@ -18,10 +18,10 @@
           <div class="d-flex flex-nowrap align-items-center p-2 pr-5 p-md-0"> <!-- noflex wrapper for category and dropdown menu -->
           <label for="category" class="pr-2">Category</label>
           <select name="category" id="category" class="form-control">
-            <option value="All" {% if selected_category=='All' %}selected{% endif %}>All</option>
-            <option value="Children" {% if selected_category=='Children' %}selected{% endif %}>Children</option>
-            <option value="Teens" {% if selected_category=='Teens' %}selected{% endif %}>Teens</option>
-            <option value="Adult" {% if selected_category=='Adult' %}selected{% endif %}>Adult</option>
+            <option value="All" selected>All</option>
+            <option value="Children">Children</option>
+            <option value="Teens">Teens</option>
+            <option value="Adult">Adult</option>
           </select>
         </div>
           <button type="submit" class="btn btn-success" style="border-radius: 0">Search</button>
@@ -31,17 +31,16 @@
   </div>
 </div>
   {% for book in all_books %}
-  <!-- {{ package|pprint }} -->
 
   <div class="col-12 mb-3">
     <div class="card card-common">
       <div class="bg-image hover-overlay" data-mdb-ripple-color="light">
-        <div class="row align-items-start">
+        <div class="row"> 
           <!-- Left: Image -->
-          <div class="col-xl-3 col-lg-4 col-md-5 d-flex justify-content-center p-5">
+          <div class="col-xl-3 col-lg-4 col-md-5 d-flex justify-content-center p-5 h-100"> <!-- h-100 needed to keep image from stretching when resizing -->
             <img src="{{book.url}}" class="img-fluid rounded border border-dark" />
             <a href="#!">
-              <div class="mask" style="background-color: rgba(251, 251, 251, 0.15);"></div>
+              <!-- <div class="mask" style="background-color: rgba(251, 251, 251, 0.15);"></div> -->
             </a>
           </div>
           <!-- Right: Text with button at bottom-right -->
