@@ -9,11 +9,28 @@ from models.users import User
 booksController = Blueprint('booksController', __name__)
 
 @booksController.route('/')
-@booksController.route('/books')
+@booksController.route('/books', methods=["GET"])
 def books():
-    # all_packages = Package.getAllPackages()
+    # Get the category from the query string (?category=teens)
+    category = request.args.get("category")
+
     sorted_books = sorted(all_books, key=lambda b: b['title'].lower())
-    return render_template('books.html', panel="BOOK TITLES", all_books = sorted_books)
+    # Filter the books based on category (if selected)
+    if category and not category == "All":
+        filtered_books = [b for b in sorted_books if b["category"].lower() == category.lower()]
+    else:
+        filtered_books = sorted_books
+
+    # Collect unique categories for the dropdown
+    categories = sorted({b["category"] for b in all_books})
+
+    return render_template(
+        "books.html",
+        panel="BOOK TITLES",
+        all_books=filtered_books,
+        categories=categories,
+        selected_category=category
+    )
 
 # @package.route("/viewPackageDetail/<hotel_name>")
 # def viewPackageDetail(hotel_name):
