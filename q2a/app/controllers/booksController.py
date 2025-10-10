@@ -32,6 +32,19 @@ def books():
         selected_category=category
     )
 
+@booksController.route('/viewBookDetails/<string:title>')
+def viewBookDetails(title):
+    # Find the book that matches the title
+    book = next((b for b in all_books if b["title"] == title), None)
+    
+    if not book:
+        # Handle case where the book isn’t found
+        return "Book not found", 404
+
+    # Render a new template for the details page
+    return render_template('bookDetails.html', book=book, panel="BOOK DETAILS")
+
+
 # @package.route("/viewPackageDetail/<hotel_name>")
 # def viewPackageDetail(hotel_name):
 #     the_package = Package.getPackage(hotel_name=hotel_name)
