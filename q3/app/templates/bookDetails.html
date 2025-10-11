@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+<body>
+
+  {% block mainblock %}
+
+  <div class="col-12 mb-3">
+    <div class="card card-common">
+      <div class="bg-image hover-overlay" data-mdb-ripple-color="light">
+        <div class="row"> 
+          <!-- Left: Image -->
+          <div class="col-md-4 col-sm-6 d-flex justify-content-center p-5 h-100"> <!-- h-100 needed to keep image from stretching when resizing -->
+            <img src="{{book.url}}" class="img-fluid rounded border border-dark" />
+            <a href="#!">
+              <!-- <div class="mask" style="background-color: rgba(251, 251, 251, 0.15);"></div> -->
+            </a>
+          </div>
+          <!-- Right: Text with button at bottom-right -->
+          <div class="col-md-8 col-sm-6 mt-5 pr-5">
+            <div>
+              <h4 class="card-title">{{book.title}}</h4>
+              <h4 class="card-author">By {{book.authors | join(", ")}}</h4>
+              <br>
+              <h5 class="card-category">Category: {{book.category}}, {{book.genres | join(", ")}}</h5>
+              <h5 class="card-pages">Pages: {{book.pages}}</h5>
+              <h5 class="card-copies">Copies: <b>{{book.copies}}</b> Available: <b>{{book.available}}</b></h5>
+              <br>
+              <h5 class="card-text">{% for paragraph in book.description %}
+                {{ paragraph }}<br><br>
+              {% endfor %}
+            </h5>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="row">
+        <!-- <div class="col-4"></div> Empty left column -->
+        <div class="col-12 d-flex justify-content-end pr-5 pb-4 pt-3">
+          <a href="/books" class="btn btn-success">Back to Book Titles</a>
+          <!-- <a href="/view?hotel_name='{{book.title}}'" class="btn btn-primary">Book</a> -->
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endblock %}

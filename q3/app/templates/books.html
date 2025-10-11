@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+<body>
+
+  {% block mainblock %}
+
+  <!-- Secondary navbar / filter bar -->
+  <div class="col-12">
+    <div class ="bg-mint-green"> <!-- Secondary navbar / Background colour wrapper -->
+    <div class="row p-1 pt-2">
+      <!-- Left: Number of titles -->
+      <div class="col-6">
+        <h5>Number of titles: {{ all_books|length }}</h5>
+      </div>
+      <!-- Right: Category filter + Search button -->
+      <div class="col-6">
+        <form method="GET" action="/books" class="form-inline d-flex justify-content-end align-items-center">
+          <div class="d-flex flex-nowrap align-items-center p-2 pr-5 p-md-0"> <!-- noflex wrapper for category and dropdown menu -->
+          <label for="category" class="pr-2">Category</label>
+          <select name="category" id="category" class="form-control">
+            <option value="All" selected>All</option>
+            <option value="Children">Children</option>
+            <option value="Teens">Teens</option>
+            <option value="Adult">Adult</option>
+          </select>
+        </div>
+          <button type="submit" class="btn btn-success" style="border-radius: 0">Search</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+  {% for book in all_books %}
+
+  <div class="col-12 mb-3">
+    <div class="card card-common">
+      <div class="bg-image hover-overlay" data-mdb-ripple-color="light">
+        <div class="row"> 
+          <!-- Left: Image -->
+          <div class="col-md-3 col-sm-6 d-flex justify-content-center p-5 h-100"> <!-- h-100 needed to keep image from stretching when resizing -->
+            <img src="{{book.url}}" class="img-fluid rounded border border-dark" />
+            <a href="#!">
+              <!-- <div class="mask" style="background-color: rgba(251, 251, 251, 0.15);"></div> -->
+            </a>
+          </div>
+          <!-- Right: Text with button at bottom-right -->
+          <div class="col-md-9 col-sm-6 mt-5 pr-5">
+            <div>
+              <h4 class="card-title">{{book.title}}</h4>
+              <h4 class="card-author">By {{book.authors | join(", ")}}</h4>
+              <br>
+              <h5 class="card-category">Category: {{book.category}}, {{book.genres | join(", ")}}</h5>
+              <h5 class="card-pages">Pages: {{book.pages}}</h5>
+              <br>
+              <h5 class="card-text">{{book.description[0]}} <br><br> {{book.description[-1]}}</h5>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="row">
+        <!-- <div class="col-4"></div> Empty left column -->
+        <div class="col-12 d-flex justify-content-end pr-5 pb-4 pt-3">
+          <a href="/viewBookDetails/{{book.title}}" class="btn btn-success">More details</a>
+          <!-- <a href="/view?hotel_name='{{book.title}}'" class="btn btn-primary">Book</a> -->
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+  {% endblock %}
