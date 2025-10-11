@@ -1,5 +1,26 @@
 {% extends "base.html" %}
 {% block mainblock %}
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <!-- 1. ADDED d-flex and align-items-center to enable Flexbox on the alert -->
+      <div class="col-12 alert alert-{{ category }} alert-dismissible fade show d-flex align-items-center" role="alert">
+        
+        <!-- 2. WRAP MESSAGE and ADD mr-auto: This pushes the button as far right as possible. -->
+        <div class="mr-auto pr-3">
+          {{ message }}
+        </div>
+        
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+
 <!-- Main content area -->
 <div class="col-12">
     <div class="card p-5 rounded-0">
@@ -11,7 +32,7 @@
                 <label for="id_genres" class="col-sm-3 col-form-label font-weight-bold">Choose multiple Genres:</label>
                 <div class="col-sm-9">
                     <!-- For a multi-select box, use size attribute and multiple="true" -->
-                    <select class="form-control" id="id_genres" name="genres[]" multiple="true" size="5">
+                    <select class="form-control" id="id_genres" name="genres[]" multiple="true" size="4">
                         {% set selected_genres = form_data.get('genres[]', []) %}
                         {% for genre in genres %}
                             <option value="{{ genre }}"
@@ -56,7 +77,7 @@
             <div class="form-group row">
                 <label for="id_description" class="col-sm-3 col-form-label font-weight-bold">Description:</label>
                 <div class="col-sm-9">
-                    <textarea class="form-control" id="id_description" name="description" rows="5" value="{{ form_data["description"]|default('') }}" required></textarea>
+                    <textarea class="form-control" id="id_description" name="description" rows="5" required>{{ form_data["description"]|default('') }}</textarea>
                 </div>
             </div>
 
@@ -68,7 +89,7 @@
                     <label for="id_author_{{ i }}" class="col-sm-3 col-form-label font-weight-bold">Author {{ i
                         }}:</label>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control" id="id_author_{{ i }}" name="author_{{ i }}" value="{{ form_data['author_' ~ i]|default('') }}">
+                        <input type="text" class="form-control" id="id_author_{{ i }}" name="author_{{ i }}" value="{{ form_data['author_' ~ i]|default('') }}" required>
                     </div>
                     <div class="col-sm-2">
                         <div class="form-check">
@@ -96,7 +117,7 @@
 
                         <!-- REMOVE BUTTON -->
                         <button type="submit" name="action" value="remove" class="btn mb-3 btn-sm btn-outline-danger" {% if current_author_count |
-                            default(5) <=5 %}disabled{% endif %} formnovalidate>
+                            default(min_auth) <= min_auth %}disabled{% endif %} formnovalidate>
                             - Remove Last Author
                         </button>
                         <input type="hidden" name="author_count" value="{{ current_author_count | default(min_auth)}}">
