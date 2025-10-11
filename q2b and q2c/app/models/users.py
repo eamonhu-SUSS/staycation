@@ -8,7 +8,7 @@ class User(UserMixin, db.Document):
     email = db.StringField(max_length=30)
     password = db.StringField()
     name = db.StringField()
-    avatar = db.StringField()
+    # avatar = db.StringField()
     
     @staticmethod
     def getUser(email):
@@ -25,10 +25,10 @@ class User(UserMixin, db.Document):
             user = User(email=email, name=name, password=password, avatar = "").save()
         return user  
 
-    @staticmethod
-    def addAvatar(user, filename):
-        user.avatar = filename
-        user.save()
+    # @staticmethod
+    # def addAvatar(user, filename):
+    #     user.avatar = filename
+    #     user.save()
 
 
 

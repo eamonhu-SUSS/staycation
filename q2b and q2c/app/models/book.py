@@ -1,58 +1,43 @@
 from models.users import User
-from models.package import Package
 from app import db
 from mongoengine.queryset.visitor import Q
 
-class Booking(db.Document):
+class Book(db.Document):
+
+    meta = {'collection': 'books'}
+    genres = db.ListField(db.StringField())
+    title = db.StringField(required=True, unique=True)
+    category = db.StringField()
+    url = db.StringField()
+    description = db.ListField(db.StringField())
+    authors = db.ListField(db.StringField(), required=True)
+    pages = db.IntField()
+    available = db.IntField()
+    copies = db.IntField()
+
+    @staticmethod
+    def get_all_books():
+        """Retrieves all book documents from the collection ordered by title."""
+        return Book.objects.all().order_by('title')
+
+    @staticmethod
+    def get_book(title):
+        """Retrieves a single book by its title."""
+        try:
+            return Book.objects.get(title=title)
+        except db.DoesNotExist:
+            return None
+
+    @staticmethod
+    def get_book_category(category_name):
+        """Retrieves all books by the same category"""
+        return Book.objects.filter(category=category_name).order_by('title')
+
+    @staticmethod
+    def create_book(title, authors, **kwargs):
+        """Creates a new book if it doesn't already exist."""
+        if Book.get_book(title):
+            return None  # Book already exists
+        book = Book(title=title, authors=authors, **kwargs).save()
+        return book
     
-    meta = {'collection': 'booking'}
-    check_in_date = db.DateTimeField(required=True)
-    customer = db.ReferenceField(User)
-    package = db.ReferenceField(Package)
-    total_cost = db.FloatField()
-    
-    def calculate_total_cost(self):
-        self.total_cost = self.package.duration * self.package.unit_cost
-        self.save()
-
-    @staticmethod
-    def getBookingsByEmail(email):
-        customer = User.getUser(email)
-        if customer:
-            return Booking.objects(customer=customer)
-        return []
-
-    @staticmethod
-    def getAllBookings():
-        return Booking.objects()           
-            
-    @staticmethod
-    def createBooking(check_in_date, customer, package):
-        booking = Booking(check_in_date=check_in_date, customer=customer, package=package).save()
-        booking.calculate_total_cost()
-        return booking
-              
-    @staticmethod
-    def getUserBookingsFromDate(customer, from_date):
-        return Booking.objects(Q(customer = customer) & Q(check_in_date__gte = from_date))
-               
-
-    @staticmethod
-    def getBooking(check_in_date, customer, hotel_name):
-        package = Package.getPackage(hotel_name)
-        return Booking.objects(Q(customer = customer) & Q(check_in_date = check_in_date) & Q(package = package)).first()
-
-    @staticmethod
-    def updateBooking(old_check_in_date, new_check_in_date, customer, hotel_name):
-        booking = Booking.getBooking(old_check_in_date, customer, hotel_name)
-        if booking:
-            booking.check_in_date = new_check_in_date
-            return booking.save()
-            
-
-    @staticmethod
-    def deleteBooking(check_in_date, customer, hotel_name):
-        booking = Booking.getBooking(check_in_date, customer, hotel_name)
-        if booking:
-            booking.delete()
-        return booking
