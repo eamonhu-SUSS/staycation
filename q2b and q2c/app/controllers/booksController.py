@@ -2,8 +2,9 @@ from flask_login import login_user, login_required, logout_user, current_user
 from flask import Blueprint, request, redirect, render_template, url_for
 
 # from models.forms import BookForm
-from models.books import all_books
+
 from models.users import User
+from models.book import Book
 # from models.package import Package
 
 booksController = Blueprint('booksController', __name__)
@@ -11,13 +12,14 @@ booksController = Blueprint('booksController', __name__)
 @booksController.route('/')
 @booksController.route('/books', methods=["GET"])
 def books():
+    all_books = Book.get_all_books()
     # Get the category from the query string (?category=teens)
     category = request.args.get("category")
 
     sorted_books = sorted(all_books, key=lambda b: b['title'].lower())
     # Filter the books based on category (if selected)
     if category and not category == "All":
-        filtered_books = [b for b in sorted_books if b["category"].lower() == category.lower()]
+        filtered_books = Book.get_book_category(category)
     else:
         filtered_books = sorted_books
 
@@ -35,7 +37,7 @@ def books():
 @booksController.route('/viewBookDetails/<string:title>')
 def viewBookDetails(title):
     # Find the book that matches the title
-    book = next((b for b in all_books if b["title"] == title), None)
+    book = Book.get_book(title)
     
     if not book:
         # Handle case where the book isn’t found
