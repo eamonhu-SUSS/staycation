@@ -2,6 +2,7 @@ from flask import Flask
 from flask_mongoengine import MongoEngine, Document
 from flask_login import LoginManager
 from models.books import all_books
+from werkzeug.security import generate_password_hash
 
 import pymongo
 
@@ -27,6 +28,7 @@ def initialise_db_data():
     If empty, populates it using the global 'all_books' data.
     """
     from models.book import Book
+    from models.users import User
     with app.app_context():
         # Check the count of documents in the Book collection
         book_count = Book.objects.count()
@@ -49,6 +51,22 @@ def initialise_db_data():
             print(f"Database initialization complete. {books_created} books created.")
         else:
             print(f"Book collection already contains {book_count} documents. Skipping initialization.")
+
+        user1_check = User.getUser("poh@lib.sg")
+        user2_check = User.getUser("admin@lib.sg")
+
+        if not user1_check:
+            print("Non-admin user account not found. Creating poh@lib.sg...")
+            User.createUser("poh@lib.sg", "Peter Oh", generate_password_hash("12345", method='sha256'))
+        else:
+            print("Non-admin user account found.")
+
+        if not user2_check:
+            print("Admin user account not found. Creating admin@lib.sg...")
+            User.createUser("admin@lib.sg", "Admin", generate_password_hash("12345", method='sha256'))
+        else:
+            print("Admin user account found.")
+        
 
 app, db, login_manager = create_app()
 initialise_db_data()

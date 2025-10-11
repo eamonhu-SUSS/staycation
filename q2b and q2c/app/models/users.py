@@ -12,11 +12,14 @@ class User(UserMixin, db.Document):
     
     @staticmethod
     def getUser(email):
-        return User.objects(email=email).first()
+        try:
+            return User.objects(email=email).first()
+        except db.DoesNotExist:
+            return None
 
     @staticmethod
     def getUserById(user_id):
-        return User.objects(pk=user_id).first()
+            return User.objects(pk=user_id).first()  
     
     @staticmethod 
     def createUser(email, name, password):
