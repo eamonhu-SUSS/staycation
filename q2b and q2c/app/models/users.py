@@ -8,7 +8,7 @@ class User(UserMixin, db.Document):
     email = db.StringField(max_length=30)
     password = db.StringField()
     name = db.StringField()
-    # avatar = db.StringField()
+    avatar = db.StringField()
     
     @staticmethod
     def getUser(email):
