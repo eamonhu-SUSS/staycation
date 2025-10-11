@@ -16,22 +16,21 @@ def books():
     # Get the category from the query string (?category=teens)
     category = request.args.get("category")
 
-    sorted_books = sorted(all_books, key=lambda b: b['title'].lower())
     # Filter the books based on category (if selected)
     if category and not category == "All":
         filtered_books = Book.get_book_category(category)
     else:
-        filtered_books = sorted_books
+        filtered_books = all_books
 
     # Collect unique categories for the dropdown
-    categories = sorted({b["category"] for b in all_books})
+    # categories = sorted({b["category"] for b in all_books})
 
     return render_template(
         "books.html",
         panel="BOOK TITLES",
-        all_books=filtered_books,
-        categories=categories,
-        selected_category=category
+        all_books=filtered_books
+        # categories=categories,
+        # selected_category=category
     )
 
 @booksController.route('/viewBookDetails/<string:title>')
