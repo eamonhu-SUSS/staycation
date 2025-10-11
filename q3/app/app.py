@@ -1,7 +1,7 @@
 # https://medium.com/@dmitryrastorguev/basic-user-authentication-login-for-flask-using-mongoengine-and-wtforms-922e64ef87fe
 
 from flask_login import login_required, current_user
-from flask import Blueprint, render_template, request, jsonify, url_for, redirect
+from flask import Blueprint, render_template, request, jsonify, url_for, redirect, session
 from app import app, db #, login_manager
 
 from werkzeug.security import generate_password_hash
@@ -50,15 +50,75 @@ app.register_blueprint(booksController)
 def show_base():
     return render_template('base.html')
 
-@app.route("/uploadBook")
+@app.route("/uploadBook", methods=["POST", "GET"])
 @login_required
 def upload_book():
-    return render_template('uploadBook.html', panel="ADD A BOOK")
+    MIN_AUTH = 5
+    genres = [
+        "Animals", "Business", "Comics", "Communication", "Dark Academia", 
+        "Emotion", "Fantasy", "Fiction", "Friendship", "Graphic Novels", "Grief", 
+        "Historical Fiction", "Indigenous", "Inspirational", "Magic", "Mental Health", 
+        "Nonfiction", "Personal Development",  "Philosophy", "Picture Books", "Poetry", 
+        "Productivity", "Psychology", "Romance", "School", "Self Help"
+        ]
 
-@app.route("/update_authors", methods=["POST"])
+    if 'author_count' not in session:
+    # Default starting value matches the |default(5) in the HTML template
+        session['author_count'] = 5
+
+    form_data = {}
+
+    if request.method == "POST":
+        author_action = request.form.get('action')
+        if author_action:
+            selected_genres = request.form.getlist("genres[]")
+            form_data = request.form.to_dict()
+            form_data["genres[]"] = selected_genres
+            print(form_data)
+            #session['form_data'] = form_data  # persist entered data
+            #current_count = session.get('author_count', 5)
+            current_count = int(request.form.get('author_count'))
+
+            print(author_action, current_count)
+
+            if author_action == 'add':
+                #session['author_count'] = current_count + 1
+                current_count += 1
+            elif author_action == 'remove':
+                if current_count > 5:
+                    #session['author_count'] = current_count - 1
+                    current_count -= 1
+            return render_template('uploadBook.html', panel="ADD A BOOK", genres=genres, form_data=form_data, current_author_count = current_count)
+
+        else:
+            pass
+
+    if request.method == "GET":
+        return render_template('uploadBook.html', panel="ADD A BOOK", genres=genres, form_data={}, min_auth = MIN_AUTH)
+
+@app.route("/update_authors", methods=["GET"])
 @login_required
 def update_authors():
-    return render_template('uploadBook.html', panel="ADD A BOOK")
+    """
+    Handles the POST requests from the small 'Add' and 'Remove' forms.
+    Updates the author count in the session and redirects to force a re-render.
+    """
+    action = session['author_action']
+    current_count = session.get('author_count', 5)
+    
+    print(action, current_count)
+
+    if action == 'add':
+        session['author_count'] = current_count + 1
+    elif action == 'remove':
+        if current_count > 5:
+            session['author_count'] = current_count - 1
+    
+
+    # CRITICAL: Redirect back to the form route. This forces Flask to re-run 
+    # the main route, fetch the *new* session count, and re-render the HTML.
+    return redirect(url_for('upload_book'))
+
 
 # @app.route("/upload", methods=['GET','POST'])
 # @login_required

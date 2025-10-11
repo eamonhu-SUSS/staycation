@@ -1,155 +1,135 @@
 {% extends "base.html" %}
 {% block mainblock %}
 <!-- Main content area -->
-  <div class="col-12">
-      <div class="card p-5 rounded-0">
+<div class="col-12">
+    <div class="card p-5 rounded-0">
 
-          <form method="POST">
-              
-              <!-- 1. GENRES (Multi-Select) -->
-              <div class="form-group row">
-                  <label for="id_genres" class="col-sm-3 col-form-label font-weight-bold">Choose multiple Genres:</label>
-                  <div class="col-sm-9">
-                      <!-- For a multi-select box, use size attribute and multiple="true" -->
-                      <select class="form-control" id="id_genres" name="genres" multiple="true" size="5">
-                        <option>Animals</option>
-                        <option>Business</option>
-                        <option>Comics</option>
-                        <option>Communication</option>
-                        <option>Dark Academia</option>
-                        <option>Emotion</option>
-                        <option>Fantasy</option>
-                        <option>Fiction</option>
-                        <option>Friendship</option>
-                        <option>Graphic Novels</option>
-                        <option>Grief</option>
-                        <option>Historical Fiction</option>
-                        <option>Indigenous</option>
-                        <option>Inspirational</option>
-                        <option>Magic</option>
-                        <option>Mental Health</option>
-                        <option>Nonfiction</option>
-                        <option>Personal Development</option>
-                        <option>Philosophy</option>
-                        <option>Picture Books</option>
-                        <option>Poetry</option>
-                        <option>Productivity</option>
-                        <option>Psychology</option>
-                        <option>Romance</option>
-                        <option>School</option>
-                        <option>Self Help</option>
-                      </select>
-                  </div>
-              </div>
+        <form method="POST">
 
-              <!-- 2. TITLE (Text Input) -->
-              <div class="form-group row">
-                  <label for="id_title" class="col-sm-3 col-form-label font-weight-bold">Title:</label>
-                  <div class="col-sm-9">
-                      <input type="text" class="form-control" id="id_title" name="title" required>
-                  </div>
-              </div>
+            <!-- 1. GENRES (Multi-Select) -->
+            <div class="form-group row">
+                <label for="id_genres" class="col-sm-3 col-form-label font-weight-bold">Choose multiple Genres:</label>
+                <div class="col-sm-9">
+                    <!-- For a multi-select box, use size attribute and multiple="true" -->
+                    <select class="form-control" id="id_genres" name="genres[]" multiple="true" size="5">
+                        {% set selected_genres = form_data.get('genres[]', []) %}
+                        {% for genre in genres %}
+                            <option value="{{ genre }}"
+                                    {% if genre in selected_genres %}selected{% endif %}>
+                                {{ genre }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
 
-              <!-- 3. CATEGORY (Single Select Dropdown) -->
-              <div class="form-group row">
-                  <label for="id_category" class="col-sm-3 col-form-label font-weight-bold">Choose a category:</label>
-                  <div class="col-sm-9">
-                      <select class="form-control" id="id_category" name="category" required>
-                          <option value="">(Select Category)</option>
-                          <option value="Children">Children</option>
-                          <option value="Teens">Teens</option>
-                          <option value="Adult">Adult</option>
-                      </select>
-                  </div>
-              </div>
-              
-              <!-- 4. URL FOR COVER (Text Input) -->
-              <div class="form-group row mb-0">
-                  <label for="id_url" class="col-sm-3 col-form-label font-weight-bold">URL for Cover:</label>
-                  <div class="col-sm-9">
-                      <input type="url" class="form-control" id="id_url" name="url" required>
-                  </div>
-              </div>
-              
-              <!-- 5. DESCRIPTION (Textarea) -->
-              <div class="form-group row">
-                  <label for="id_description" class="col-sm-3 col-form-label font-weight-bold">Description:</label>
-                  <div class="col-sm-9">
-                      <textarea class="form-control" id="id_description" name="description" rows="5" required></textarea>
-                  </div>
-              </div>
+            <!-- 2. TITLE (Text Input) -->
+            <div class="form-group row">
+                <label for="id_title" class="col-sm-3 col-form-label font-weight-bold">Title:</label>
+                <div class="col-sm-9">
+                    <input type="text" class="form-control" id="id_title" name="title" value="{{ form_data["title"]|default('') }}" required>
+                </div>
+            </div>
 
-                <!-- 6. AUTHOR BLOCK -->
-                <!-- The loop now uses the current_author_count passed from the server -->
-                <div id="author-fields-container">
-                  {% for i in range(1, current_author_count | default(5) + 1) %}
-                  <div class="form-group row mb-0 align-items-center author-field-row" data-author-id="{{ i }}">
-                      <label for="id_author_{{ i }}" class="col-sm-3 col-form-label font-weight-bold">Author {{ i }}:</label>
-                      <div class="col-sm-7">
-                          <input type="text" class="form-control" id="id_author_{{ i }}" name="author_{{ i }}">
-                      </div>
-                      <div class="col-sm-2">
-                          <div class="form-check">
-                              <input class="form-check-input" type="checkbox" value="True" id="id_illustrator_{{ i }}" name="illustrator_{{ i }}">
-                              <label class="form-check-label" for="id_illustrator_{{ i }}">
-                                  Illustrator
-                              </label>
-                          </div>
-                      </div>
-                  </div>
-                  {% endfor %}
-              </div>
-              
-              <!-- BUTTONS FOR ADDING/REMOVING AUTHORS (Separate Form) -->
-              <!-- IMPORTANT: This separate form targets the /update-authors route and causes a full page reload -->
-              <div class="row mt-3 mb-3">
-                  <div class="col-sm-9 offset-sm-3">
-                      <div class="author-controls">
-                          
-                          <!-- ADD BUTTON FORM -->
-                          <form method="POST" action="{{ url_for('update_authors') }}" style="display: inline-block;">
-                              <input type="hidden" name="action" value="add">
-                              <button type="submit" class="btn btn-sm btn-outline-success">
-                                  + Add Author
-                              </button>
-                          </form>
+            <!-- 3. CATEGORY (Single Select Dropdown) -->
+            <div class="form-group row">
+                <label for="id_category" class="col-sm-3 col-form-label font-weight-bold">Choose a category:</label>
+                <div class="col-sm-9">
+                    <select class="form-control" id="id_category" name="category" required>
+                        <option value="" {% if not form_data.get('category') %}selected{% endif %}>(Select Category)</option>
+                        <option value="Children" {% if form_data.get('category') == 'Children' %}selected{% endif %}>Children</option>
+                        <option value="Teens" {% if form_data.get('category') == 'Teens' %}selected{% endif %}>Teens</option>
+                        <option value="Adult" {% if form_data.get('category') == 'Adult' %}selected{% endif %}>Adult</option>
+                    </select>
+                </div>
+            </div>
 
-                          <!-- REMOVE BUTTON FORM -->
-                          <form method="POST" action="{{ url_for('update_authors') }}" style="display: inline-block;">
-                            <input type="hidden" name="action" value="remove">
-                            <button type="submit" class="btn btn-sm btn-outline-danger" {% if current_author_count | default(5) <= 1 %}disabled{% endif %}>
-                                - Remove Last Author
-                            </button>
-                        </form>
+            <!-- 4. URL FOR COVER (Text Input) -->
+            <div class="form-group row mb-0">
+                <label for="id_url" class="col-sm-3 col-form-label font-weight-bold">URL for Cover:</label>
+                <div class="col-sm-9">
+                    <input type="url" class="form-control" id="id_url" name="url" value="{{ form_data["url"]|default('') }}" required>
+                </div>
+            </div>
 
-                      </div>
-                  </div>
-              </div>
+            <!-- 5. DESCRIPTION (Textarea) -->
+            <div class="form-group row">
+                <label for="id_description" class="col-sm-3 col-form-label font-weight-bold">Description:</label>
+                <div class="col-sm-9">
+                    <textarea class="form-control" id="id_description" name="description" rows="5" value="{{ form_data["description"]|default('') }}" required></textarea>
+                </div>
+            </div>
 
-              <!-- 7. NUMBER OF PAGES (Number Input) -->
-              <div class="form-group row mt-3"> <!--Add back the margin for the top-->
-                  <label for="id_pages" class="col-sm-3 col-form-label font-weight-bold">Number of pages:</label>
-                  <div class="col-sm-9">
-                      <input type="number" class="form-control" id="id_pages" name="pages" min="1" required>
-                  </div>
-              </div>
+            <!-- 6. AUTHOR BLOCK -->
+            <!-- The loop now uses the current_author_count passed from the server -->
+            <div id="author-fields-container">
+                {% for i in range(1, (current_author_count | default(min_auth)) + 1) %}
+                <div class="form-group row mb-0 align-items-center author-field-row" data-author-id="{{ i }}">
+                    <label for="id_author_{{ i }}" class="col-sm-3 col-form-label font-weight-bold">Author {{ i
+                        }}:</label>
+                    <div class="col-sm-7">
+                        <input type="text" class="form-control" id="id_author_{{ i }}" name="author_{{ i }}" value="{{ form_data['author_' ~ i]|default('') }}">
+                    </div>
+                    <div class="col-sm-2">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="True" id="id_illustrator_{{ i }}"
+                                name="illustrator_{{ i }}" {% if form_data.get('illustrator_' ~ i) %}checked{% endif %}>
+                            <label class="form-check-label" for="id_illustrator_{{ i }}">
+                                Illustrator
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
 
-              <!-- 8. NUMBER OF COPIES (Number Input) -->
-              <div class="form-group row">
-                  <label for="id_copies" class="col-sm-3 col-form-label font-weight-bold">Number of copies:</label>
-                  <div class="col-sm-9">
-                      <input type="number" class="form-control" id="id_copies" name="copies" min="0" required>
-                  </div>
-              </div>
+            <!-- BUTTONS FOR ADDING/REMOVING AUTHORS-->
+            <!-- IMPORTANT: This separate form targets the /update-authors route and causes a full page reload -->
+            <div class="row mt-3 mb-3">
+                <div class="col-sm-9 offset-sm-3">
+                    <div class="author-controls" id="auth-controls">
 
-              <!-- SUBMIT BUTTON (Aligned to Bottom Right) -->
-              <div class="row pt-4">
-                  <div class="col-12 d-flex justify-content-end">
-                      <button type="submit" class="btn btn-success">Submit</button>
-                  </div>
-              </div>
+                        <!-- ADD BUTTON -->
+                        <button type="submit" name="action" value="add" class="btn mb-3 btn-sm btn-outline-success" formnovalidate>
+                            + Add Author
+                        </button>
 
-          </form>
-      </div>
-  </div>
+                        <!-- REMOVE BUTTON -->
+                        <button type="submit" name="action" value="remove" class="btn mb-3 btn-sm btn-outline-danger" {% if current_author_count |
+                            default(5) <=5 %}disabled{% endif %} formnovalidate>
+                            - Remove Last Author
+                        </button>
+                        <input type="hidden" name="author_count" value="{{ current_author_count | default(min_auth)}}">
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7. NUMBER OF PAGES (Number Input) -->
+            <div class="form-group row mt-3">
+                <!--Add back the margin for the top-->
+                <label for="id_pages" class="col-sm-3 col-form-label font-weight-bold">Number of pages:</label>
+                <div class="col-sm-9">
+                    <input type="number" class="form-control" id="id_pages" name="pages" min="1" value="{{ form_data["pages"]|default('') }}" required>
+                </div>
+            </div>
+
+            <!-- 8. NUMBER OF COPIES (Number Input) -->
+            <div class="form-group row">
+                <label for="id_copies" class="col-sm-3 col-form-label font-weight-bold">Number of copies:</label>
+                <div class="col-sm-9">
+                    <input type="number" class="form-control" id="id_copies" name="copies" min="0" value="{{ form_data["copies"]|default('') }}" required>
+                </div>
+            </div>
+
+            <!-- SUBMIT BUTTON (Aligned to Bottom Right) -->
+            <div class="row pt-4">
+                <div class="col-12 d-flex justify-content-end">
+                    <button type="submit" class="btn btn-success">Submit</button>
+                </div>
+            </div>
+
+        </form>
+    </div>
+</div>
 {% endblock %}
