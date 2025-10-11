@@ -65,8 +65,8 @@
                 class="fas fa-address-card text-light fa-lg mr-3"></i>Book Titles</a></li>
               <!-- <li class="nav-item"><a href="/trend_chart" class="nav-link text-white p-3 mb-2 sidebar-link"><i
                     class="fas fa-chart-area text-light fa-lg mr-3"></i>Dashboard</a></li> -->
-              <li class="nav-item"><a href="/upload" class="nav-link text-white p-3 mb-2 sidebar-link"><i
-                    class="fas fa-cloud-upload-alt text-light fa-lg mr-3"></i>Upload</a></li>
+              <li class="nav-item"><a href="/uploadBook" class="nav-link text-white p-3 mb-2 sidebar-link"><i
+                    class="fas fa-cloud-upload-alt text-light fa-lg mr-3"></i>New Book</a></li>
 
               {% else %}
               {% if current_user.is_authenticated %}
@@ -134,7 +134,7 @@
     <div class="container-fluid">
       <div class="row">
         <div class="col-xl-10 col-lg-9 col-md-8 ml-auto">
-          <div class="row pt-1 ml-md-3 mb-5">
+          <div class="row pt-1 mx-2 mb-5"> <!--Change mx to 2 for inset effect-->
             <!-- <div class="col-xl-4 col-sm-4 p-2">
                     <div class="card card-common"> -->
             {% block mainblock %}

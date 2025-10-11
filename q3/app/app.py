@@ -32,60 +32,70 @@ app.register_blueprint(auth)
 app.register_blueprint(booking)
 app.register_blueprint(booksController)
 
-@app.template_filter('formatdate') # use this name
-def format_date(value, format="%#d/%m/%Y"):
-    """Format a date time to (Default): dd/mm/YYYY"""
-    if value is None:
-        return ""
-    return value.strftime(format)
+# @app.template_filter('formatdate') # use this name
+# def format_date(value, format="%#d/%m/%Y"):
+#     """Format a date time to (Default): dd/mm/YYYY"""
+#     if value is None:
+#         return ""
+#     return value.strftime(format)
 
-@app.template_filter('formatmoney') # use this name
-def format_money(value, ndigits=2):
-    """Format money with 2 decimal digits"""
-    if value is None:
-        return ""
-    return f'{value:.{ndigits}f}'
+# @app.template_filter('formatmoney') # use this name
+# def format_money(value, ndigits=2):
+#     """Format money with 2 decimal digits"""
+#     if value is None:
+#         return ""
+#     return f'{value:.{ndigits}f}'
 
 @app.route('/base')
 def show_base():
     return render_template('base.html')
 
-@app.route("/upload", methods=['GET','POST'])
+@app.route("/uploadBook")
 @login_required
-def upload():
-    if request.method == 'GET':
-        return render_template("upload.html", name=current_user.name, panel="Upload")
-    elif request.method == 'POST':
-        type = request.form.get('type')
-        if type == 'create':
-            print("No create Action yet")
-        elif type == 'upload':
-            file = request.files.get('file')
-            datatype = request.form.get('datatype')
+def upload_book():
+    return render_template('uploadBook.html', panel="ADD A BOOK")
 
-            data = file.read().decode('utf-8')
-            dict_reader = csv.DictReader(io.StringIO(data), delimiter=',', quotechar='"')
-            file.close()
+@app.route("/update_authors", methods=["POST"])
+@login_required
+def update_authors():
+    return render_template('uploadBook.html', panel="ADD A BOOK")
 
-            if datatype == "Users":
-                for item in list(dict_reader):
-                    pwd = generate_password_hash(item['password'], method='sha256')
-                    User.createUser(email=item['email'], password=pwd, name=item['name'])
-            elif datatype == "Package":
-                for item in list(dict_reader):
-                    Package.createPackage(hotel_name=item['hotel_name'], duration=int(item['duration']),
-                        unit_cost=float(item['unit_cost']), image_url=item['image_url'],
-                        description=item['description'])
-            elif datatype == "Booking":
-                for item in list(dict_reader):
-                    existing_user = User.getUser(email=item['customer'])
-                    existing_package = Package.getPackage(hotel_name=item['hotel_name'])
-                    check_in_date=dt.datetime.strptime(item['check_in_date'], "%Y-%m-%d")
+# @app.route("/upload", methods=['GET','POST'])
+# @login_required
+# def upload():
+#     if request.method == 'GET':
+#         return render_template("upload.html", name=current_user.name, panel="Upload")
+#     elif request.method == 'POST':
+#         type = request.form.get('type')
+#         if type == 'create':
+#             print("No create Action yet")
+#         elif type == 'upload':
+#             file = request.files.get('file')
+#             datatype = request.form.get('datatype')
 
-                    aBooking = Booking.createBooking(check_in_date=check_in_date, customer=existing_user, package=existing_package)
-                    aBooking.calculate_total_cost()
+#             data = file.read().decode('utf-8')
+#             dict_reader = csv.DictReader(io.StringIO(data), delimiter=',', quotechar='"')
+#             file.close()
+
+#             if datatype == "Users":
+#                 for item in list(dict_reader):
+#                     pwd = generate_password_hash(item['password'], method='sha256')
+#                     User.createUser(email=item['email'], password=pwd, name=item['name'])
+#             elif datatype == "Package":
+#                 for item in list(dict_reader):
+#                     Package.createPackage(hotel_name=item['hotel_name'], duration=int(item['duration']),
+#                         unit_cost=float(item['unit_cost']), image_url=item['image_url'],
+#                         description=item['description'])
+#             elif datatype == "Booking":
+#                 for item in list(dict_reader):
+#                     existing_user = User.getUser(email=item['customer'])
+#                     existing_package = Package.getPackage(hotel_name=item['hotel_name'])
+#                     check_in_date=dt.datetime.strptime(item['check_in_date'], "%Y-%m-%d")
+
+#                     aBooking = Booking.createBooking(check_in_date=check_in_date, customer=existing_user, package=existing_package)
+#                     aBooking.calculate_total_cost()
                     
-        return render_template("upload.html", panel="Upload")
+#         return render_template("upload.html", panel="Upload")
     
 @app.route("/changeAvatar")
 def changeAvatar():
