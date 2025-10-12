@@ -9,10 +9,10 @@
     <div class="card-header bg-light">
         <!-- Table Headers (visible on medium screens and up) -->
         <div class="d-none d-md-flex align-items-end">
-            <div class="col-md-5"><strong>Title/Author</strong></div>
+            <div class="col-md-3"><strong>Title/Author</strong></div>
             <div class="col-md-2"><strong>Due Date</strong></div>
             <div class="col-md-2"><strong>Return date</strong></div>
-            <div class="col-md-1"><strong>Renew Count</strong></div>
+            <div class="col-md-2"><strong>Renew Count</strong></div>
             <div class="col-md-2"></div> <!-- Action buttons column -->
         </div>
     </div>
@@ -20,17 +20,12 @@
 
             <!-- Loop through each loan object -->
             {% for loan in loans %}
-            <div class="row align-items-center mb-4 pb-4 border-bottom">
+            <div class="row align-items-center pb-4">
                 
                 <!-- Column 1: Book Info (Image, Title, Author) -->
-                <div class="col-12 col-md-5 mb-3 mb-md-0">
+                <div class="col-12 col-md-3 mb-md-0">
                     <div class="d-flex align-items-center">
-                        <img src="{{ loan.book.url }}" class="img-fluid mr-3" style="width: 50px; border-radius: 4px;">
-                        <div>
-                            <h6 class="mb-0">{{ loan.book.title }}</h6>
-                            <br>
-                            <h6>By {{ loan.book.authors|join(', ') }}</h6>
-                        </div>
+                        <img src="{{ loan.book.url }}" class="img-fluid ml-5 mt-3 rounded-0" style="width: 50px; border-radius: 4px;">
                     </div>
                 </div>
 
@@ -49,13 +44,13 @@
                 </div>
 
                 <!-- Column 4: Renew Count -->
-                <div class="col-6 col-md-1">
+                <div class="col-6 col-md-2">
                     <span class="d-md-none">Renew Count: </span>
                     {{ loan.renewCount }}
                 </div>
 
                 <!-- Column 5: Action Buttons with Conditional Logic -->
-                <div class="col-6 col-md-2 text-right">
+                <div class="col-6 col-md-3 text-left">
                     {% if loan.returnDate %}
                         <!-- If returned, show Delete button -->
                         <form method="post" action="{{ url_for('loanController.delete_loan', loan_id=loan.id) }}">
@@ -68,15 +63,25 @@
                             </form>
                     {% else %}
                         <!-- Otherwise, show both Return and Renew -->
-                        <form method="post" action="{{ url_for('loanController.return_loan', loan_id=loan.id) }}">
+                        <form method="post" action="{{ url_for('loanController.return_loan', loan_id=loan.id) }}" class="d-inline mr-4">
                             <button type="submit" class="btn btn-success btn-sm">Return</button>
                             </form>
-                            <form method="post" action="{{ url_for('loanController.renew_loan', loan_id=loan.id) }}">
+                            <form method="post" action="{{ url_for('loanController.renew_loan', loan_id=loan.id) }}" class="d-inline">
                                 <button type="submit" class="btn btn-success btn-sm">Renew</button>
                                 </form>
                     {% endif %}
                 </div>
             </div>
+
+            <row class="mb-4">
+            
+            <div class="col-12 col-md-3 mb-md-0 pb-3">
+                <h6 class="mb-0">{{ loan.book.title }}</h6>
+                <br>
+                <h6>By {{ loan.book.authors|join(', ') }}</h6>
+            </div>
+            <div class="border-bottom"></div>
+        </row>
             {% endfor %}
         {% else %}
             <!-- Message displayed if no loans are found -->
