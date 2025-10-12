@@ -52,10 +52,3 @@ def logout():
 def load_user(user_id):
     print('loading user_id: ', user_id)
     return User.getUserById(user_id)
-
-
-
-
-
-    
-

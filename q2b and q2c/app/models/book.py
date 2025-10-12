@@ -1,6 +1,5 @@
 from models.users import User
 from app import db
-from mongoengine.queryset.visitor import Q
 
 class Book(db.Document):
 
@@ -40,4 +39,3 @@ class Book(db.Document):
             return None  # Book already exists
         book = Book(title=title, authors=authors, **kwargs).save()
         return book
-    
