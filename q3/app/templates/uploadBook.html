@@ -32,7 +32,7 @@
                 <label for="id_genres" class="col-sm-3 col-form-label font-weight-bold">Choose multiple Genres:</label>
                 <div class="col-sm-9">
                     <!-- For a multi-select box, use size attribute and multiple="true" -->
-                    <select class="form-control" id="id_genres" name="genres[]" multiple="true" size="4">
+                    <select class="form-control" id="id_genres" name="genres[]" multiple="true" size="4" required>
                         {% set selected_genres = form_data.get('genres[]', []) %}
                         {% for genre in genres %}
                             <option value="{{ genre }}"

@@ -14,7 +14,7 @@
       </div>
       <!-- Right: Category filter + Search button -->
       <div class="col-6">
-        <form method="GET" action="/books" class="form-inline d-flex justify-content-end align-items-center">
+        <form method="GET" action="{{ url_for('booksController.books') }}" class="form-inline d-flex justify-content-end align-items-center">
           <div class="d-flex flex-nowrap align-items-center p-2 pr-5 p-md-0"> <!-- noflex wrapper for category and dropdown menu -->
           <label for="category" class="pr-2">Category</label>
           <select name="category" id="category" class="form-control">
@@ -59,12 +59,26 @@
 
       </div>
       <div class="row">
-        <!-- <div class="col-4"></div> Empty left column -->
-        <div class="col-12 d-flex justify-content-end pr-5 pb-4 pt-3">
-          <a href="/viewBookDetails/{{book.title}}" class="btn btn-success">More details</a>
-          <!-- <a href="/view?hotel_name='{{book.title}}'" class="btn btn-primary">Book</a> -->
+        <!-- Use col-12 and Flexbox to push content to the end -->
+        <!-- Removed redundant padding classes like 'pr-5' since the content should be aligned by the main container/card. -->
+        <div class="col-12 d-flex justify-content-end pt-3 pb-4 pr-5">
+            
+            <!-- Use Button Group for professional button spacing/grouping -->
+            <div class="btn-group" role="group" aria-label="Book actions">
+                
+                <!-- 1. CONDITIONAL BUTTON: Only display if copies > 0 -->
+                {% if book.copies > 0 %}
+                <form method="POST" action="" class="d-inline">
+
+                    <button type="submit" class="btn btn-success">Make a Loan</button>
+                </form>
+                {% endif %}
+                
+                <!-- The button styling will ensure spacing is correct -->
+                <a href="{{ url_for('booksController.viewBookDetails', title=book.title) }}" class="btn btn-success ml-2">More details</a>
+            </div>
         </div>
-      </div>
+    </div>
     </div>
   </div>
   {% endfor %}

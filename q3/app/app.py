@@ -67,20 +67,18 @@ def upload_book():
     # # Default starting value matches the |default(5) in the HTML template
     #     session['author_count'] = 5
 
-    form_data = {}
-
     if request.method == "POST":
         author_action = request.form.get('action')
         if author_action:
             selected_genres = request.form.getlist("genres[]") #Grab all selected values
             form_data = request.form.to_dict()
             form_data["genres[]"] = selected_genres # replace key values as to_dict flattens all values
-            print(form_data)
-            #session['form_data'] = form_data  # persist entered data
-            #current_count = session.get('author_count', 5)
+            # print(form_data)
+            # session['form_data'] = form_data  # persist entered data
+            # current_count = session.get('author_count', 5)
             current_count = int(request.form.get('author_count'))
 
-            print(author_action, current_count)
+            # print(author_action, current_count)
 
             if author_action == 'add':
                 #session['author_count'] = current_count + 1
