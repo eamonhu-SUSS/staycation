@@ -41,15 +41,14 @@ def viewBookDetails(title):
 @booksController.route('/borrow/<string:title>', methods=['POST'])
 @login_required
 def borrowBook(title):
-    book_result = Book.borrow(title)
-    if book_result[0]:
-        date = Loan.borrow_date_generator()
-        user = current_user.id
-        book = Book.get_book(title)
-        loan = Loan.create_loan(book=book, user=user, borrowDate=date)
-        flash(f"{book_result[1]}", "success")
+    date = Loan.borrow_date_generator()
+    user = current_user.id
+    book = Book.get_book(title)
+    loan = Loan.create_loan(book=book, user=user, borrowDate=date)
 
+    if loan:
+        flash(f"Successfully borrowed '{title}'. Available copies remaining: {loan.book.available}", "success")
     else:
-        flash(f"{book_result[1]}", "danger")
+        flash("Error: This book has either already been loaned by you, or there are no available copies left. Please try again", "danger")
 
     return redirect(url_for("booksController.viewBookDetails", title=title))

@@ -9,7 +9,7 @@ from models.loan import Loan
 
 loanController = Blueprint('loanController', __name__)
 
-@loanController.route('/loans', methods=['GET', 'POST'])
+@loanController.route('/loans', methods=['GET'])
 @login_required
 def loans():
     if request.method == "GET":

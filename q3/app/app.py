@@ -11,13 +11,6 @@ from controllers.booksController import booksController
 from models.users import User
 from models.book import Book
 
-#for uploading file
-import csv
-import io
-import json
-import datetime as dt
-import os
-
 # register blueprint from respective module
 app.register_blueprint(loanController)
 app.register_blueprint(auth)
@@ -95,23 +88,3 @@ def upload_book():
 
     if request.method == "GET":
         return render_template('uploadBook.html', panel="ADD A BOOK", genres=genres, form_data={}, min_auth = MIN_AUTH)
-
-# @app.route("/update_authors", methods=["GET"])
-# @login_required
-# def update_authors():
-#     """
-#     Handles the POST requests from the small 'Add' and 'Remove' forms.
-#     Updates the author count in the session and redirects to force a re-render.
-#     """
-#     action = session['author_action']
-#     current_count = session.get('author_count', 5)
-    
-#     print(action, current_count)
-
-#     if action == 'add':
-#         session['author_count'] = current_count + 1
-#     elif action == 'remove':
-#         if current_count > 5:
-#             session['author_count'] = current_count - 1
-
-#     return redirect(url_for('upload_book'))

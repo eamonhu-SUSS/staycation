@@ -57,9 +57,9 @@ class Book(db.Document):
             book.update(dec__available=1)
             book = book.reload() # Reload to get the new available count for the message
             
-            return True, f"Successfully borrowed '{book_title}'. Available copies remaining: {book.available}"
+            return True
         else:
-            return False, f"'{book_title}' is currently unavailable. Available copies: 0."
+            return False
 
     @staticmethod
     def return_book(book_title):

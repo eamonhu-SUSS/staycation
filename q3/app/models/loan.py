@@ -20,15 +20,19 @@ class Loan(db.Document):
         if existing: # Check for unreturned loan
             return None
 
-        Book.borrow(book.title)
-        loan = Loan(member=user, book=book, borrowDate=borrowDate).save() # Save loan to database
+        book_result = Book.borrow(book.title)
+
+        if not book_result:
+            return None
+
+        loan = Loan(member=user, book=book, borrowDate=borrowDate).save().reload() # Save loan to database
         return loan
 
     @staticmethod
     def borrow_date_generator():
         """Generate the random 10-20 days"""
         random_days = timedelta(days=random.randint(10, 20))
-        date = datetime.now() + random_days
+        date = datetime.now() - random_days
         return date
 
     @staticmethod
@@ -56,7 +60,7 @@ class Loan(db.Document):
         loan.renewCount += 1
         loan.borrowDate = Loan.borrow_date_generator()
         
-        loan = loan.save()
+        loan = loan.save().reload()
 
         return loan
 
@@ -65,9 +69,12 @@ class Loan(db.Document):
         """Return the loan by calling return_book"""
         loan = Loan.get_loan_by_id(loan_id)
 
-        Book.return_book(loan.book.title)
+        result = Book.return_book(loan.book.title)
+        if not result:
+            return None
+
         loan.returnDate = datetime.now()
-        loan = loan.save()
+        loan = loan.save().reload()
 
         return loan
 
