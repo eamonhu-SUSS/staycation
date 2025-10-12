@@ -1,7 +1,6 @@
 from app import db
 from flask_login import UserMixin
 
-
 class User(UserMixin, db.Document):
     
     meta = {'collection': 'appUsers'}
@@ -26,12 +25,5 @@ class User(UserMixin, db.Document):
         user = User.getUser(email)
         if not user:
             user = User(email=email, name=name, password=password, avatar = "").save()
-        return user  
-
-    # @staticmethod
-    # def addAvatar(user, filename):
-    #     user.avatar = filename
-    #     user.save()
-
-
+        return user
 

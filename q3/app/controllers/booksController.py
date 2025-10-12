@@ -1,5 +1,3 @@
-from datetime import datetime, timedelta
-import random
 from flask_login import login_user, login_required, logout_user, current_user
 from flask import Blueprint, request, redirect, render_template, url_for, flash
 

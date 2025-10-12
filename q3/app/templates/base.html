@@ -68,8 +68,6 @@
                 class="fas fa-address-card text-light fa-lg mr-3"></i>Book Titles</a></li>
               <li class="nav-item"><a href="{{ url_for('loanController.loans') }}" class="nav-link text-white p-3 mb-2 sidebar-link"><i
                     class="fas fa-clipboard text-light fa-lg mr-3"></i>Loans</a></li>
-              <!-- <li class="nav-item"><a href="/changeAvatar" class="nav-link text-white p-3 mb-2 sidebar-link"><i
-                    class="fas fa-smile text-light fa-lg mr-3"></i>Change Avatar</a></li> -->
               {% endif %}
               {% endif %}
 
@@ -129,8 +127,7 @@
       <div class="row">
         <div class="col-xl-10 col-lg-9 col-md-8 ml-auto">
           <div class="row pt-1 mx-2 mb-5"> <!--Change mx to 2 for inset effect-->
-            <!-- <div class="col-xl-4 col-sm-4 p-2">
-                    <div class="card card-common"> -->
+
           {% with messages = get_flashed_messages(with_categories=true) %}
             {% if messages %}
               {% for category, message in messages %}

@@ -5,7 +5,6 @@ from app import login_manager
 
 from models.forms import RegForm
 from models.users import User
-import os
 
 auth = Blueprint('auth', __name__)
 

@@ -3,7 +3,6 @@ import random
 from models.users import User
 from models.book import Book
 from app import db
-from mongoengine.queryset.visitor import Q
 
 class Loan(db.Document):
 

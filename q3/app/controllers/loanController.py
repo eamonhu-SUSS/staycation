@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, request, jsonify, redirect, url_for
+from flask import Blueprint, render_template, request, redirect, url_for, flash
 from flask_login import login_required, current_user
 from datetime import datetime, timedelta, date
 from app import db
@@ -29,17 +29,32 @@ def loans():
 @login_required
 def delete_loan(loan_id):
     loan = Loan.delete_loan(loan_id)
+    if loan:
+        flash("Book successfully deleted!", "success")
+    else:
+        flash("Book deletion was unsuccessful :(", "danger")
+
     return redirect(url_for("loanController.loans"))
 
 @loanController.route('/renewLoan/<loan_id>', methods=["POST"])
 @login_required
 def renew_loan(loan_id):
     loan = Loan.renew_loan(loan_id)
+    if loan:
+        flash("Book successfully renewed!", "success")
+    else:
+        flash("Book renewal was unsuccessful :(", "danger")
+
     return redirect(url_for("loanController.loans"))
 
 @loanController.route('/returnLoan/<loan_id>', methods=["POST"])
 @login_required
 def return_loan(loan_id):
     loan = Loan.return_loan(loan_id)
+    if loan:
+        flash("Book successfully returned!", "success")
+    else:
+        flash("Book return was unsuccessful :(", "danger")
+
     return redirect(url_for("loanController.loans"))
 
