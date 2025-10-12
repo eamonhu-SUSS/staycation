@@ -1,0 +1,1 @@
+Execute "flask --debug run" after changing directory into each question's folder (q2a, q2b and q2c, q3), before the app folder.
