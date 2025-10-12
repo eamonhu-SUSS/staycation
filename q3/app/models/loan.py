@@ -12,7 +12,7 @@ class Loan(db.Document):
     book = db.ReferenceField(Book, required=True)
     borrowDate = db.DateTimeField(required=True)
     returnDate = db.DateTimeField()
-    renewCount = db.IntField()
+    renewCount = db.IntField(default=0)
 
     @staticmethod
     def create_loan(borrowDate, user, book):
@@ -41,34 +41,37 @@ class Loan(db.Document):
             return None
 
     @staticmethod
-    def loan_renew(user, title):
-        loan = Loan.retrieve_loan(user, title)
+    def renew_loan(loan_id):
+        loan = Loan.get_loan_by_id(loan_id)
 
         loan.renewCount += 1
         loan.borrowDate = datetime.now()
         loan = loan.save()
-        # random_days = timedelta(days=Random.randint(10, 20))
-        # date = datetime.now() + random_days
 
         return loan
 
     @staticmethod
-    def loan_return(user, title):
-        loan = Loan.retrieve_loan(user, title)
+    def return_loan(loan_id):
+        loan = Loan.get_loan_by_id(loan_id)
 
         Book.return_book(loan.book.title)
         loan.returnDate = datetime.now()
         loan = loan.save()
 
-        return loan.reload()
+        return loan
 
     @staticmethod
-    def delete_loan(user, title):
-        loan = retrieve_loan(user, title)
+    def delete_loan(loan_id):
+        loan = Loan.get_loan_by_id(loan_id)
 
         if loan.returnDate:
             loan.delete()
             return True
 
         return False
-
+    
+    @staticmethod
+    def get_loan_by_id(loan_id):
+        loan = Loan.objects(id=loan_id).first()
+        return loan
+        

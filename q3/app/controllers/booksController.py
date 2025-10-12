@@ -1,11 +1,11 @@
+from datetime import datetime, timedelta
+import random
 from flask_login import login_user, login_required, logout_user, current_user
 from flask import Blueprint, request, redirect, render_template, url_for, flash
 
-# from models.forms import BookForm
-
 from models.users import User
 from models.book import Book
-# from models.package import Package
+from models.loan import Loan
 
 booksController = Blueprint('booksController', __name__)
 
@@ -22,15 +22,10 @@ def books():
     else:
         filtered_books = all_books
 
-    # Collect unique categories for the dropdown
-    # categories = sorted({b["category"] for b in all_books})
-
     return render_template(
         "books.html",
         panel="BOOK TITLES",
         all_books=filtered_books
-        # categories=categories,
-        # selected_category=category
     )
 
 @booksController.route('/viewBookDetails/<string:title>')
@@ -50,6 +45,11 @@ def viewBookDetails(title):
 def borrowBook(title):
     book_result = Book.borrow(title)
     if book_result[0]:
+        random_days = timedelta(days=random.randint(10, 20))
+        date = datetime.now() + random_days
+        user = current_user.id
+        book = Book.get_book(title)
+        loan = Loan.create_loan(book=book, user=user, borrowDate=date)
         flash(f"{book_result[1]}", "success")
 
     else:
