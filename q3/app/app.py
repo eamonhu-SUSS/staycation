@@ -9,7 +9,7 @@ from werkzeug.security import generate_password_hash
 # Register Blueprint so we can factor routes
 # from bmi import bmi, get_dict_from_csv, insert_reading_data_into_database
 
-from controllers.dashboard import dashboard
+from controllers.loanController import loanController
 from controllers.auth import auth
 from controllers.bookController import booking
 from controllers.booksController import booksController
@@ -28,9 +28,8 @@ import datetime as dt
 import os
 
 # register blueprint from respective module
-app.register_blueprint(dashboard)
+app.register_blueprint(loanController)
 app.register_blueprint(auth)
-app.register_blueprint(booking)
 app.register_blueprint(booksController)
 
 # @app.template_filter('formatdate') # use this name
@@ -117,6 +116,7 @@ def upload_book():
             description = form_dict['description'].splitlines()
             description = [line for line in form_dict['description'].splitlines() if line.strip()] # Remove empty strings in the list
             form_dict['description'] = description
+            form_dict['available'] = form_dict['copies']
             book_result = Book.create_book(title=title, authors=authors, **form_dict)
 
             if book_result is None:

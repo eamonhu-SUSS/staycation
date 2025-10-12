@@ -16,12 +16,10 @@
     crossorigin="anonymous"></script>
   <link href="https://fonts.googleapis.com/css?family=Montserrat" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/custom.css')}}">
-  <title>Admin Dashboard</title>
+  <title>SG Library</title>
 </head>
 
 <body>
-
-
   <!-- navbar -->
   <nav class="navbar navbar-expand-md navbar-light">
     <button class="navbar-toggler ml-auto mb-2 bg-light" type="button" data-toggle="collapse" data-target="#myNavbar">
@@ -57,14 +55,10 @@
               <li class="nav-item"><a href="{{ url_for('auth.register') }}" class="nav-link text-white p-3 mb-2 sidebar-link"><i
                     class="fas fa-user text-light fa-lg mr-3"></i>Register</a></li>
               {% endif %}
-              <!-- <li class="nav-item"><a href="/packages" class="nav-link text-white p-3 mb-2 sidebar-link"><i
-                    class="fas fa-address-card text-light fa-lg mr-3"></i>Packages</a></li> -->
 
               {% if current_user.email == "admin@lib.sg" %}
               <li class="nav-item"><a href="{{ url_for('booksController.books') }}" class="nav-link text-white p-3 mb-2 sidebar-link"><i
                 class="fas fa-address-card text-light fa-lg mr-3"></i>Book Titles</a></li>
-              <!-- <li class="nav-item"><a href="/trend_chart" class="nav-link text-white p-3 mb-2 sidebar-link"><i
-                    class="fas fa-chart-area text-light fa-lg mr-3"></i>Dashboard</a></li> -->
               <li class="nav-item"><a href="{{ url_for('upload_book') }}" class="nav-link text-white p-3 mb-2 sidebar-link"><i
                     class="fas fa-cloud-upload-alt text-light fa-lg mr-3"></i>New Book</a></li>
 
@@ -72,8 +66,8 @@
               {% if current_user.is_authenticated %}
               <li class="nav-item"><a href="{{ url_for('booksController.books') }}" class="nav-link text-white p-3 mb-2 sidebar-link"><i
                 class="fas fa-address-card text-light fa-lg mr-3"></i>Book Titles</a></li>
-              <!-- <li class="nav-item"><a href="/manageBooking" class="nav-link text-white p-3 mb-2 sidebar-link"><i
-                    class="fas fa-book-reader text-light fa-lg mr-3"></i>Book Titles</a></li> -->
+              <li class="nav-item"><a href="{{ url_for('loanController.loans') }}" class="nav-link text-white p-3 mb-2 sidebar-link"><i
+                    class="fas fa-clipboard text-light fa-lg mr-3"></i>Loans</a></li>
               <!-- <li class="nav-item"><a href="/changeAvatar" class="nav-link text-white p-3 mb-2 sidebar-link"><i
                     class="fas fa-smile text-light fa-lg mr-3"></i>Change Avatar</a></li> -->
               {% endif %}
@@ -137,10 +131,28 @@
           <div class="row pt-1 mx-2 mb-5"> <!--Change mx to 2 for inset effect-->
             <!-- <div class="col-xl-4 col-sm-4 p-2">
                     <div class="card card-common"> -->
+          {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+              {% for category, message in messages %}
+                <!-- 1. ADDED d-flex and align-items-center to enable Flexbox on the alert -->
+                <div class="col-12 alert alert-{{ category }} alert-dismissible fade show d-flex align-items-center" role="alert">
+                  
+                  <!-- 2. WRAP MESSAGE and ADD mr-auto: This pushes the button as far right as possible. -->
+                  <div class="mr-auto pr-3">
+                    {{ message }}
+                  </div>
+                  
+                  <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                  </button>
+                </div>
+              {% endfor %}
+            {% endif %}
+          {% endwith %}
+
             {% block mainblock %}
             {% endblock %}
-            <!-- </div>
-                  </div> -->
+
           </div>
         </div>
       </div>

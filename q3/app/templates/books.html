@@ -60,23 +60,18 @@
       </div>
       <div class="row">
         <!-- Use col-12 and Flexbox to push content to the end -->
-        <!-- Removed redundant padding classes like 'pr-5' since the content should be aligned by the main container/card. -->
         <div class="col-12 d-flex justify-content-end pt-3 pb-4 pr-5">
-            
-            <!-- Use Button Group for professional button spacing/grouping -->
-            <div class="btn-group" role="group" aria-label="Book actions">
                 
-                <!-- 1. CONDITIONAL BUTTON: Only display if copies > 0 -->
-                {% if book.copies > 0 %}
-                <form method="POST" action="" class="d-inline">
+                <!-- CONDITIONAL BUTTON: Only display if copies > 0 -->
+                {% if book.available > 0 %}
+                <form method="POST" action="{{ url_for('booksController.borrowBook', title=book.title) }}" class="d-inline">
 
                     <button type="submit" class="btn btn-success">Make a Loan</button>
                 </form>
                 {% endif %}
                 
-                <!-- The button styling will ensure spacing is correct -->
                 <a href="{{ url_for('booksController.viewBookDetails', title=book.title) }}" class="btn btn-success ml-2">More details</a>
-            </div>
+
         </div>
     </div>
     </div>

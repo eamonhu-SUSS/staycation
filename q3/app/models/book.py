@@ -45,8 +45,6 @@ class Book(db.Document):
     def borrow(book_title):
         """
         Decrements the available count if a copy is available.
-        Args:
-            book_title (str): The title of the book to borrow.
         Returns:
             tuple: (success: bool, message: str)
         """
@@ -68,8 +66,6 @@ class Book(db.Document):
     def return_book(book_title):
         """
         Increments the available count if the count is not already at max copies.
-        Args:
-            book_title (str): The title of the book being returned.
         Returns:
             tuple: (success: bool, message: str)
         """
