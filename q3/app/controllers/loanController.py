@@ -34,7 +34,7 @@ def delete_loan(loan_id):
 @loanController.route('/renewLoan/<loan_id>', methods=["POST"])
 @login_required
 def renew_loan(loan_id):
-    loan = Loan.renewCount(loan_id)
+    loan = Loan.renew_loan(loan_id)
     return redirect(url_for("loanController.loans"))
 
 @loanController.route('/returnLoan/<loan_id>', methods=["POST"])

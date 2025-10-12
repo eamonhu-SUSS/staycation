@@ -56,7 +56,7 @@ class Book(db.Document):
         if book.available > 0:
             # Use atomic update to safely decrement the count
             book.update(dec__available=1)
-            book.reload() # Reload to get the new available count for the message
+            book = book.reload() # Reload to get the new available count for the message
             
             return True, f"Successfully borrowed '{book_title}'. Available copies remaining: {book.available}"
         else:
@@ -78,7 +78,7 @@ class Book(db.Document):
         if book.available < book.copies:
             # Use atomic update to safely increment the count
             book.update(inc__available=1)
-            book.reload() # Reload to get the new available count for the message
+            book = book.reload() # Reload to get the new available count for the message
             
             return True, f"Successfully returned '{book_title}'. Available copies: {book.available}"
         else:

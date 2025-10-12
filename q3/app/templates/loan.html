@@ -65,12 +65,15 @@
                         <!-- If overdue or max renewals, show only Return -->
                         <form method="post" action="{{ url_for('loanController.return_loan', loan_id=loan.id) }}">
                             <button type="submit" class="btn btn-success btn-sm">Return</button>
+                            </form>
                     {% else %}
                         <!-- Otherwise, show both Return and Renew -->
                         <form method="post" action="{{ url_for('loanController.return_loan', loan_id=loan.id) }}">
                             <button type="submit" class="btn btn-success btn-sm">Return</button>
+                            </form>
                             <form method="post" action="{{ url_for('loanController.renew_loan', loan_id=loan.id) }}">
                                 <button type="submit" class="btn btn-success btn-sm">Renew</button>
+                                </form>
                     {% endif %}
                 </div>
             </div>

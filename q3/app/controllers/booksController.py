@@ -45,8 +45,7 @@ def viewBookDetails(title):
 def borrowBook(title):
     book_result = Book.borrow(title)
     if book_result[0]:
-        random_days = timedelta(days=random.randint(10, 20))
-        date = datetime.now() + random_days
+        date = Loan.borrow_date_generator()
         user = current_user.id
         book = Book.get_book(title)
         loan = Loan.create_loan(book=book, user=user, borrowDate=date)
