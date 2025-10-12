@@ -1,10 +1,8 @@
 from flask_login import login_user, login_required, logout_user, current_user
 from flask import Blueprint, request, redirect, render_template, url_for
 
-# from models.forms import BookForm
 from models.books import all_books
 from models.users import User
-# from models.package import Package
 
 booksController = Blueprint('booksController', __name__)
 
@@ -43,9 +41,3 @@ def viewBookDetails(title):
 
     # Render a new template for the details page
     return render_template('bookDetails.html', book=book, panel="BOOK DETAILS")
-
-
-# @package.route("/viewPackageDetail/<hotel_name>")
-# def viewPackageDetail(hotel_name):
-#     the_package = Package.getPackage(hotel_name=hotel_name)
-#     return render_template('packageDetail.html', panel="Package Detail", package=the_package)
